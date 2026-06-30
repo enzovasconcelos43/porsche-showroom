@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Porsche 2025">
+<meta name="theme-color" content="#0F0F0F">
+<title>Porsche Showroom 2025</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { height: 100%; }
+
+:root {
+  --bg: #0F0F0F;
+  --s1: #1A1A1A;
+  --s2: #242424;
+  --bd: rgba(255,255,255,0.09);
+  --bd2: rgba(255,255,255,0.16);
+  --tx: #F0F0F0;
+  --txs: rgba(240,240,240,0.58);
+  --txm: rgba(240,240,240,0.33);
+  --r: 8px;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #F2F2F2;
+    --s1: #FFFFFF;
+    --s2: #F8F8F8;
+    --bd: rgba(0,0,0,0.08);
+    --bd2: rgba(0,0,0,0.16);
+    --tx: #111111;
+    --txs: rgba(0,0,0,0.58);
+    --txm: rgba(0,0,0,0.35);
+  }
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--tx);
+  height: 100dvh;
+  max-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* === Header === */
+#hdr {
+  background: var(--bg);
+  border-bottom: 0.5px solid var(--bd);
+  padding: max(14px, env(safe-area-inset-top)) 16px 12px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.hdr-left { display: flex; flex-direction: column; gap: 1px; }
+.hdr-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--txm); }
+.hdr-carname { font-size: 16px; font-weight: 700; color: var(--tx); line-height: 1.2; }
+.fam-badge {
+  font-size: 11px; font-weight: 600;
+  padding: 4px 11px; border-radius: 20px;
+  letter-spacing: 0.04em; border: 1px solid;
+  white-space: nowrap; flex-shrink: 0;
+}
+
+/* === Car chips === */
+#chips-row {
+  background: var(--bg);
+  border-bottom: 0.5px solid var(--bd);
+  padding: 10px 14px;
+  display: flex; gap: 8px;
+  overflow-x: auto; flex-shrink: 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+#chips-row::-webkit-scrollbar { display: none; }
+.chip {
+  padding: 7px 13px; border-radius: 20px;
+  border: 0.5px solid var(--bd2);
+  background: var(--s1);
+  font-size: 13px; font-weight: 500; color: var(--txs);
+  white-space: nowrap; cursor: pointer;
+  display: flex; align-items: center; gap: 6px;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none; min-height: 36px;
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+/* === Scroll area === */
+#scroll {
+  flex: 1; overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+#inner { padding: 16px 16px 8px; }
+
+/* === Car hero section === */
+.car-type-row { font-size: 11px; color: var(--txm); margin-bottom: 6px; }
+.car-tagline { font-size: 13px; color: var(--txs); line-height: 1.65; font-style: italic; margin-bottom: 16px; }
+.ks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+.ks-card {
+  background: var(--s1); border-radius: 10px;
+  padding: 12px; text-align: center;
+  border: 0.5px solid var(--bd);
+}
+.ks-lbl { font-size: 10px; color: var(--txm); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; margin-bottom: 4px; }
+.ks-val { font-size: 19px; font-weight: 700; line-height: 1.1; }
+
+/* === Section label === */
+.sec-lbl { font-size: 11px; font-weight: 600; color: var(--txm); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+
+/* === Spec table === */
+.spec-row { display: flex; padding: 10px 0; border-bottom: 0.5px solid var(--bd); gap: 12px; }
+.spec-row:last-child { border-bottom: none; }
+.spec-k { font-size: 13px; color: var(--txs); min-width: 130px; flex-shrink: 0; line-height: 1.5; }
+.spec-v { font-size: 13px; font-weight: 600; color: var(--tx); line-height: 1.5; }
+
+/* === Perf grid === */
+.perf-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.perf-card { background: var(--s1); border-radius: 10px; padding: 14px; border: 0.5px solid var(--bd); }
+.perf-lbl { font-size: 11px; color: var(--txm); margin-bottom: 4px; line-height: 1.4; }
+.perf-val { font-size: 20px; font-weight: 700; }
+
+/* === Highlights === */
+.hl-item { display: flex; gap: 11px; padding: 11px 0; border-bottom: 0.5px solid var(--bd); align-items: flex-start; }
+.hl-item:last-child { border-bottom: none; }
+.hl-ic { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.hl-tx { font-size: 14px; color: var(--tx); line-height: 1.65; }
+
+/* === Sales tips === */
+.tip-item { display: flex; gap: 12px; padding: 11px 0; border-bottom: 0.5px solid var(--bd); align-items: flex-start; }
+.tip-item:last-child { border-bottom: none; }
+.tip-num {
+  min-width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+  border: 1.5px solid; margin-top: 1px;
+}
+.tip-tx { font-size: 14px; color: var(--tx); line-height: 1.65; }
+
+/* === Overview / Customer text === */
+.body-text { font-size: 14px; color: var(--txs); line-height: 1.8; }
+.cx-card {
+  background: var(--s1); border-radius: 10px;
+  padding: 16px; border: 0.5px solid var(--bd);
+  font-size: 14px; color: var(--tx); line-height: 1.8;
+}
+.price-card {
+  margin-top: 16px; background: var(--s1);
+  border-radius: 10px; padding: 14px 16px;
+  border: 0.5px solid var(--bd);
+}
+.price-lbl { font-size: 10px; color: var(--txm); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-bottom: 4px; }
+.price-tx { font-size: 13px; color: var(--txs); }
+
+/* === Bottom nav === */
+#nav {
+  flex-shrink: 0;
+  background: var(--s1);
+  border-top: 0.5px solid var(--bd);
+  display: flex; align-items: stretch;
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+.nb {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 3px;
+  padding: 9px 2px 7px;
+  background: none; border: none; cursor: pointer;
+  color: var(--txm); font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none; min-height: 54px;
+}
+.nb i { font-size: 22px; }
+.nb span { font-size: 10px; font-weight: 600; letter-spacing: 0.02em; }
+</style>
+</head>
+<body>
+
+<div id="hdr">
+  <div class="hdr-left">
+    <div class="hdr-eyebrow">Eurobike · Porsche Brasília</div>
+    <div class="hdr-carname" id="hdr-name">718 Cayman GTS 4.0</div>
+  </div>
+  <div class="fam-badge" id="hdr-badge"></div>
+</div>
+
+<div id="chips-row"></div>
+
+<div id="scroll">
+  <div id="inner">
+    <div id="car-top"></div>
+    <div id="tab-body"></div>
+  </div>
+</div>
+
+<nav id="nav" aria-label="Seções"></nav>
+
+<script>
+const FAM = {
+  '718':      {li:'#5B9BD5', dk:'#85B7EB'},
+  '911':      {li:'#888780', dk:'#B4B2A9'},
+  'Cayenne':  {li:'#5B9E2A', dk:'#97C459'},
+  'Macan':    {li:'#1D9E75', dk:'#5DCAA5'},
+  'Panamera': {li:'#7F77DD', dk:'#AFA9EC'},
+};
+
+function gc(f) {
+  const d = window.matchMedia('(prefers-color-scheme:dark)').matches
+    || document.documentElement.getAttribute('data-mode') === 'dark';
+  return FAM[f][d ? 'dk' : 'li'];
+}
+
+const CARS = [
+  {
+    id:'c1', sn:'Cayman GTS', name:'718 Cayman GTS 4.0', fam:'718', type:'Cupê esportivo',
+    tl:'"Motor boxer NA, posição central, redline em 8.000 rpm — o mais puro da linha."',
+    ov:'O 718 Cayman GTS 4.0 é o ponto mais alto da família 718. Único com motor boxer 4.0L naturalmente aspirado — sem turbocompressor. Isso garante curva de potência linear, som inconfundível e engajamento sem igual. Motor posicionado centralmente entre os eixos garante a melhor distribuição de peso da família: 44% dianteiro, 56% traseiro.',
+    ks:[{l:'0–100',v:'4,0s'},{l:'Potência',v:'400 cv'},{l:'Vel. máx.',v:'293 km/h'}],
+    en:{'Tipo':'4.0L Boxer flat-six','Aspiração':'Natural — sem turbo','Potência':'400 cv @ 7.000 rpm','Torque':'420 Nm @ 5.000–6.800 rpm','Rot. máxima':'8.000 rpm','Compressão':'12,0:1','Posição':'Central-traseiro','Câmbio':'Manual 6vel ou PDK 7vel','Tração':'Traseira (RWD)'},
+    pf:{'0–100 (PDK)':'4,0 s','0–100 (manual)':'4,5 s','Vel. máx. (PDK)':'293 km/h','Vel. máx. (manual)':'291 km/h','Peso':'~1.400 kg','Entre-eixos':'2.476 mm'},
+    hl:['Motor 100% atmosférico: o único NA do showroom — linearidade e som impossíveis com turbo','Posição central: distribuição 44/56 — melhor equilíbrio da família 718','Redline em 8.000 rpm: acima de 5.000 rpm o carro revela sua alma','GTS de série: PASM Sport, PTV (Porsche Torque Vectoring), diferencial mecânico traseiro','Visual GTS: saídas duplas, PDLS+ matricial, logos escurecidos'],
+    cx:'Entusiasta que prioriza pureza de direção acima de tudo. Conhece de carros esportivos e escolhe o Cayman pela experiência, não pelo status. Busca engajamento em pista e estrada. Pode ser piloto amador ou apaixonado pela mecânica.',
+    sv:['Enfatize a raridade do motor NA — a tendência é turbo e elétrico; o Cayman é contra a corrente','Compare com o Boxster GTS: mesmo motor, experiência completamente diferente — deixe o cliente escolher a emoção','A linearidade de potência é o argumento-chave: sem pico de turbo, acelera igual do zero ao redline','Test-drive em câmbio manual acima de 5.000 rpm fecha a venda sozinha','PTV de série: oversteer controlado e saídas de curva precisas — argumento para quem vai à pista'],
+  },
+  {
+    id:'c2', sn:'Boxster GTS', name:'718 Boxster GTS 4.0', fam:'718', type:'Roadster esportivo',
+    tl:'"O mesmo DNA boxer atmosférico — com o céu aberto sobre a cabeça."',
+    ov:'Irmão conversível do Cayman GTS 4.0. Compartilha plataforma e motor boxer NA 4.0L, mas adiciona uma capota de lona retrátil em 9 segundos. O som do flat-six ao ar livre é uma experiência sensorial impossível de replicar dentro de qualquer cupê.',
+    ks:[{l:'0–100',v:'4,1s'},{l:'Potência',v:'400 cv'},{l:'Capota',v:'9 seg'}],
+    en:{'Tipo':'4.0L Boxer flat-six','Aspiração':'Natural — sem turbo','Potência':'400 cv @ 7.000 rpm','Torque':'420 Nm @ 5.000–6.800 rpm','Rot. máxima':'8.000 rpm','Câmbio':'Manual 6vel ou PDK 7vel','Tração':'Traseira (RWD)','Capota':'Lona retrátil em 9 segundos (até 50 km/h)'},
+    pf:{'0–100 (PDK)':'4,1 s','0–100 (manual)':'4,6 s','Vel. máx. (PDK)':'290 km/h','Vel. máx. (manual)':'288 km/h','Peso':'~1.455 kg','Dif. vs. Cayman':'+55 kg (irrelevante na prática)'},
+    hl:['Capota em 9 segundos — operável em movimento até 50 km/h','Mesmo motor 4.0L NA: zero compromisso de performance por ser conversível','Barra de reforço traseira exclusiva: rigidez estrutural sem peso extra','Som do flat-six ao ar livre: experiência sensorial impossível de replicar','GTS de série completo: PASM Sport, PTV, diferencial mecânico traseiro'],
+    cx:'Perfil lifestyle-esportivo. Ama dirigir com ar livre — Brasília com sol 70% do ano é o contexto perfeito. Pode ser o segundo Porsche. Também atrai entusiastas que valorizam a experiência sensorial acima dos números de pista.',
+    sv:['Diferencie do Cayman: mesmo motor, experiência radicalmente diferente — a decisão é de emoção','Para Brasília: 70% do ano seco e ensolarado — a capota ficará mais aberta do que fechada','Test-drive de capota aberta é o argumento definitivo — o som fecha a venda','Desmistifique "conversível flamba": barra de reforço traseira exclusiva muda tudo na rigidez','Os 55 kg extras vs. Cayman são irrelevantes na prática — foque na experiência, não nos dados'],
+  },
+  {
+    id:'c3', sn:'Cayenne E-Hyb.', name:'Cayenne E-Hybrid', fam:'Cayenne', type:'SUV híbrido plug-in (PHEV)',
+    tl:'"Família, performance e sustentabilidade — sem abrir mão de nenhum dos três."',
+    ov:'O Cayenne E-Hybrid combina V6 turbo com motor elétrico em sistema PHEV. No dia a dia roda 100% elétrico por até 70 km (WLTP). Na rodovia, os 470 cv combinados transformam esse SUV de 2,5 toneladas em uma máquina capaz de 0–100 em ~4,7s.',
+    ks:[{l:'0–100',v:'~4,7s'},{l:'Combinado',v:'470 cv'},{l:'Aut. elétrica',v:'70 km'}],
+    en:{'Tipo':'V6 3.0L biturbo + Elétrico (PHEV)','Pot. combinada':'470 cv (346 kW)','Torque comb.':'650 Nm','Bateria':'25,9 kWh (alta tensão)','Aut. elétrica (WLTP)':'Até 70 km','Vel. máx. elétrica':'140 km/h','Carga AC':'Até 11 kW (~2,5h completo)','Carga DC':'Até 50 kW','Câmbio':'Tiptronic S 8 velocidades','Tração':'AWD — PTM'},
+    pf:{'0–100 km/h':'~4,7 s','Vel. máxima':'253 km/h','Vel. máx. elétrica':'140 km/h','Autonomia elétrica':'70 km (WLTP)','Carga 0–100% (11kW)':'~2,5 horas','Peso':'~2.550 kg'},
+    hl:['Até 70 km elétrico: cobre o trajeto casa-trabalho da maioria dos motoristas em Brasília','5 modos: E-Power (elétrico puro), Hybrid Auto, E-Hold, Sport, Sport Plus','PTM ativo: distribuição inteligente de torque entre eixos em tempo real','Porsche E-Performance: elétrico + V6 sem gap de torque na aceleração','Wallbox 11 kW: carrega dormindo e acorda com 70 km de autonomia elétrica'],
+    cx:'Família com necessidade de SUV premium e consciência ambiental. Executivo com trajeto urbano curto mas que faz viagens longas. Interesse em incentivos fiscais de PHEV (consultar legislação do DF). Perfil 38–55 anos, família estruturada.',
+    sv:['Calcule a economia: com carga diária, o cliente pode rodar semanas sem gasolina em Brasília','470 cv e ~4,7s derrubam o mito "híbrido é lento" — demonstre o modo Sport no test-drive','Explore os 5 modos: E-Power na cidade, Sport Plus na rodovia — dois carros em um','PHEV pode ter IPVA reduzido em alguns estados — verifique legislação atual do DF','"O V6 sempre está lá como segurança — nunca ficará na mão" — argumento forte para quem hesita'],
+  },
+  {
+    id:'c4', sn:'Macan EV', name:'Macan (Elétrico)', fam:'Macan', type:'SUV elétrico compacto',
+    tl:'"A porta de entrada da Porsche. 100% elétrica. 100% a sério."',
+    ov:'O Macan 2024/2025 é uma ruptura histórica: 100% elétrico. Construído sobre a plataforma PPE (co-desenvolvida com Audi), traz arquitetura 800V — mesma tecnologia do Taycan. Carregamento 10–80% em apenas 25 minutos. Até 613 km de autonomia. O EV mais dinâmico do segmento compacto premium.',
+    ks:[{l:'0–100',v:'6,2s'},{l:'Autonomia',v:'613 km'},{l:'10–80%',v:'25 min'}],
+    en:{'Tipo':'Motor elétrico (ímã permanente)','Potência':'265 cv (195 kW)','Torque':'307 Nm','Bateria':'100 kWh (92 kWh utilizáveis)','Autonomia (WLTP)':'Até 613 km','Arquitetura':'800 V','Carga AC':'Até 11 kW','Carga DC (CCS2)':'Até 135 kW','Tempo 10–80% DC':'~25 minutos','Câmbio':'Redução única (1 velocidade)','Tração':'RWD (Macan 4: AWD)'},
+    pf:{'0–100 km/h':'6,2 s','Vel. máxima':'220 km/h','Autonomia WLTP':'Até 613 km','Recarga 10–80%':'~25 min (135 kW DC)','Reboque máx.':'Até 2.000 kg','Peso':'~2.035 kg'},
+    hl:['Arquitetura 800V pioneira: 10–80% em 25 min vs. 45 min+ dos concorrentes','Plataforma PPE (Audi): rigidez, CG baixo, agilidade de esportivo','Porsche Charging Planner integrado: rota com paradas de carga calculadas','Reboque de até 2.000 kg — incomum e relevante em EVs compactos','Menor SUV Porsche: mais ágil na cidade, mais fácil de estacionar'],
+    cx:'Primeiro comprador de Porsche — a porta de entrada real da marca. Jovem executivo 28–45 anos, focado em tecnologia e sustentabilidade. Migração natural de Tesla Model Y ou BMW iX para uma marca com alma esportiva de verdade. Urbanita com garagem própria para carga.',
+    sv:['"A primeira Porsche" — quem compra o Macan EV frequentemente evolui para 911, Cayenne ou Panamera','vs. Tesla Model Y: Macan tem steering Porsche calibrado, suspensão de pista, 75 anos de história esportiva','800V é o diferencial técnico real: 25 min vs. 45 min+ — argumento claro e verificável','"613 km cobre Brasília–São Paulo com folga — e em 25 min já está a 80%"','Garantia de 8 anos na bateria — confiança para quem tem dúvidas sobre longevidade'],
+  },
+  {
+    id:'c5', sn:'911 Carrera', name:'911 Carrera', fam:'911', type:'Esportivo icônico',
+    tl:'"60 anos de evolução. A mesma silhueta. Agora com T-Hybrid."',
+    ov:'O 911 Carrera é o carro que definiu a Porsche. Na geração 992.2 (2025), recebe o T-Hybrid: flat-six 3.0L turbo com eletrocompressor (elimina turbo-lag) e motor-gerador de correia 48V. Mais potência, resposta imediata, menor consumo. Motor atrás do eixo traseiro — o handling mais inconfundível da indústria.',
+    ks:[{l:'0–100',v:'4,6s'},{l:'Potência',v:'394 cv'},{l:'Vel. máx.',v:'293 km/h'}],
+    en:{'Tipo':'3.0L Boxer flat-six twin-turbo','Sistema':'T-Hybrid (992.2)','T-Hybrid':'Eletrocompressor + Motor-gerador 48V','Potência':'394 cv (290 kW)','Torque':'450 Nm','Posição':'Traseiro (atrás do eixo)','Câmbio':'PDK 8vel (padrão) | Manual 7vel (opc.)','Tração':'RWD (Carrera 4: AWD)'},
+    pf:{'0–100 (PDK)':'4,6 s','0–100 (manual)':'4,8 s','Vel. máxima':'293 km/h','Peso':'~1.505 kg','Distribuição':'38% diant. / 62% traseiro'},
+    hl:['T-Hybrid (992.2): eletrocompressor elimina turbo-lag — resposta imediata desde o baixo giro','Motor traseiro: único esportivo de produção com esse layout — handling absolutamente único','Configuração 2+2: dois bancos traseiros para bagagem ou passageiros ocasionais','PASM de série com rebaixamento de 10mm','PCCB (freios carbono-cerâmica) disponível como opcional'],
+    cx:'Cliente que sonha com o 911 há anos — compra profundamente aspiracional. Entusiasta experiente que sabe o que quer. Troca de BMW M, Ferrari, Audi R8 ou primeira Porsche de um profissional maduro. Valoriza legado, consistência e história da marca.',
+    sv:['O 911 vende a si mesmo — sua missão é personalizar a configuração certa (os opcionais são o segredo)','"60 anos sem mudar a silhueta — isso não tem paralelo na indústria automobilística"','T-Hybrid é evolução: mais torque, resposta mais imediata, menos consumo — explique com entusiasmo','Motor traseiro é polarizador: quem prova raramente quer outra configuração na vida','Carrera é a entrada perfeita na família 911; GTS é para quem quer mais e sabe mais'],
+  },
+  {
+    id:'c6', sn:'Carrera GTS', name:'911 Carrera GTS', fam:'911', type:'Esportivo de alto desempenho',
+    tl:'"O 911 mais capaz antes do GT3. Mais de 540 cv. Ainda utilizável no dia a dia."',
+    ov:'O GTS é o 911 para entusiastas sérios: mais equipado, mais potente e mais focado que o Carrera, mas utilizável no cotidiano. Na geração 992.2, dá um salto histórico: motor exclusivo 3.6L com T-Hybrid avançado incluindo motor elétrico integrado no câmbio. Acima de 540 cv com resposta instantânea em qualquer rotação.',
+    ks:[{l:'0–100',v:'3,6s'},{l:'Potência',v:'~541 cv'},{l:'Vel. máx.',v:'~312 km/h'}],
+    en:{'Tipo':'3.6L Boxer flat-six twin-turbo','Sistema':'T-Hybrid avançado (GTS exclusivo)','T-Hybrid GTS':'Eletrocomp. + Motor elétrico integrado no câmbio','Potência':'~541 cv (398 kW)','Torque':'~610 Nm','Dif. do Carrera':'3,6L exclusivo + motor elétrico adicional','Câmbio':'PDK 8 velocidades','Tração':'RWD (4 GTS: AWD)'},
+    pf:{'0–100 (PDK)':'3,6 s','Vel. máxima':'~312 km/h','Peso':'~1.640 kg'},
+    hl:['Motor 3.6L exclusivo: maior cilindrada da família Carrera — não compartilha com o Carrera 3.0L','Motor elétrico integrado no câmbio: torque elétrico em qualquer rotação + eletrocompressor','GTS de série: PASM Sport, PTV Plus, assentos GTS, PCM completo','Visual GTS: aerofólio integrado, saídas em preto, todos os emblemas escurecidos','Track-ready e street-legal: equilíbrio mais preciso para uso misto pista e rua'],
+    cx:'Entusiasta que já conhece o 911 e quer substancialmente mais. Piloto amador em track days regulares. Quem recusa o GT3 por preço ou praticidade mas exige performance próxima. Perfil 35–55 anos, sucesso consolidado e paixão declarada.',
+    sv:['"Sweet spot": mais capaz que o Carrera, mais utilizável e acessível que o GT3','541 cv + 3,6s supera muitos supercars com placa normal e combustível comum','GTS inclui muito mais de série — o delta de preço se paga nos opcionais que não precisará comprar','PASM Sport e PTV Plus de série: o 911 mais equilibrado para uso misto pista/rua','Manual com lista de espera histórica: se disponível, apresente como raridade e investimento'],
+  },
+  {
+    id:'c7', sn:'Panamera 4S', name:'Panamera 4S', fam:'Panamera', type:'Sedã esportivo de luxo',
+    tl:'"Quatro portas reais. Quatro adultos em conforto total. Zero concessões."',
+    ov:'O Panamera 4S é o sedã executivo que não pede desculpas por ser rápido. Com V6 biturbo 2.9L, AWD permanente e PDK dupla embreagem, entrega performance de esportivo com conforto de limousine. Sem concorrente direto: combina 4 portas reais, ~440 cv e DNA Porsche em um único pacote.',
+    ks:[{l:'0–100',v:'~4,0s'},{l:'Potência',v:'440 cv'},{l:'Passageiros',v:'4 adultos'}],
+    en:{'Tipo':'2.9L V6 biturbo twin-scroll','Potência':'~440 cv (324 kW)','Torque':'~560 Nm @ 1.800–5.500 rpm','Posição':'Longitudinal dianteiro','Câmbio':'PDK 8 velocidades','Tração':'AWD permanente (o "4" indica AWD)'},
+    pf:{'0–100 km/h':'~4,0 s','Vel. máxima':'~290 km/h','Passageiros':'4 adultos (pleno conforto)','Peso':'~2.000 kg'},
+    hl:['Único no segmento: 4 portas reais + ~440 cv + ~4,0s + acabamento de luxo — sem rival direto','Traseira hatchback disfarçada de sedã: acesso total ao porta-malas — praticidade de perua com visual executivo','PDCC disponível: sistema anti-roll ativo — zero inclinação em curvas a qualquer velocidade','Air suspension de série: altura ajustável por modo, absorção adaptativa automática','4 modos de condução: Normal, Sport, Sport Plus, Individual — quatro personalidades distintas'],
+    cx:'Executivo que dirige o próprio carro e não aceita motorista. CEO que precisa levar clientes ou família mas recusa um SUV. Segundo carro da família (o primeiro pode ser um 911 ou Cayenne). Perfil 42–65 anos, sucesso profissional consolidado e visível.',
+    sv:['"Quem precisa de 4 portas reais E performance Porsche não tem outra escolha — o Panamera foi feito exatamente para isso"','Compare specs com E63/M5, mas o argumento real é o steering e a progressão — categorias à parte','Revele a traseira hatchback: maioria não sabe — "parece sedã, tem praticidade de perua" — surpreende e encanta','Demonstração dos modos: Normal na chegada, Sport Plus na saída — a diferença é dramática e fecha a venda','"Panamera é mais dinâmico; Cayenne é mais prático — personalidades distintas, não versões do mesmo carro"'],
+  },
+];
+
+const TABS = [
+  {id:'ov', l:'Geral',    ic:'ti-info-circle'},
+  {id:'en', l:'Motor',    ic:'ti-bolt'},
+  {id:'pf', l:'Desempenho', ic:'ti-gauge'},
+  {id:'hl', l:'Destaques', ic:'ti-star'},
+  {id:'cx', l:'Cliente',  ic:'ti-user'},
+  {id:'sv', l:'Vender',   ic:'ti-bulb'},
+];
+
+let CC = CARS[0], CT = 'ov';
+
+function c() { return gc(CC.fam); }
+
+function rChips() {
+  document.getElementById('chips-row').innerHTML = CARS.map(car => {
+    const a = car.id === CC.id, cl = gc(car.fam);
+    return `<button class="chip" onclick="sC('${car.id}')"
+      style="${a ? `background:${cl}22;border-color:${cl};color:${cl};font-weight:600;` : ''}">
+      <span class="dot" style="background:${cl};"></span>${car.sn}
+    </button>`;
+  }).join('');
+  setTimeout(() => {
+    const el = document.querySelector('.chip[style*="font-weight:600"]');
+    if (el) el.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
+  }, 60);
+}
+
+function rHeader() {
+  const cl = c();
+  document.getElementById('hdr-name').textContent = CC.name;
+  const b = document.getElementById('hdr-badge');
+  b.textContent = 'Família ' + CC.fam;
+  b.style.cssText = `color:${cl};border-color:${cl};`;
+  document.getElementById('car-top').innerHTML = `
+    <div class="car-type-row">${CC.type}</div>
+    <div class="car-tagline">${CC.tl}</div>
+    <div class="ks-grid">
+      ${CC.ks.map(s=>`<div class="ks-card">
+        <div class="ks-lbl">${s.l}</div>
+        <div class="ks-val" style="color:${cl};">${s.v}</div>
+      </div>`).join('')}
+    </div>
+  `;
+}
+
+function rNav() {
+  const cl = c();
+  document.getElementById('nav').innerHTML = TABS.map(t => {
+    const a = t.id === CT;
+    return `<button class="nb" onclick="sT('${t.id}')" aria-pressed="${a}"
+      style="color:${a ? cl : ''};">
+      <i class="ti ${t.ic}" aria-hidden="true"></i>
+      <span>${t.l}</span>
+    </button>`;
+  }).join('');
+}
+
+function rContent() {
+  const cl = c();
+  let h = '';
+  if (CT === 'ov') {
+    h = `<p class="body-text">${CC.ov}</p>`;
+  } else if (CT === 'en') {
+    h = `<div class="sec-lbl">Motor e powertrain</div>
+    ${Object.entries(CC.en).map(([k,v])=>`<div class="spec-row">
+      <div class="spec-k">${k}</div><div class="spec-v">${v}</div>
+    </div>`).join('')}`;
+  } else if (CT === 'pf') {
+    h = `<div class="sec-lbl">Números de desempenho</div>
+    <div class="perf-grid">
+      ${Object.entries(CC.pf).map(([k,v])=>`<div class="perf-card">
+        <div class="perf-lbl">${k}</div>
+        <div class="perf-val" style="color:${cl};">${v}</div>
+      </div>`).join('')}
+    </div>`;
+  } else if (CT === 'hl') {
+    h = `<div class="sec-lbl">Principais diferenciais</div>
+    ${CC.hl.map(i=>`<div class="hl-item">
+      <span class="hl-ic" style="color:${cl};" aria-hidden="true">✓</span>
+      <span class="hl-tx">${i}</span>
+    </div>`).join('')}`;
+  } else if (CT === 'cx') {
+    h = `<div class="sec-lbl">Perfil do cliente ideal</div>
+    <div class="cx-card">${CC.cx}</div>`;
+  } else if (CT === 'sv') {
+    h = `<div class="sec-lbl">Argumentos de venda</div>
+    ${CC.sv.map((t,i)=>`<div class="tip-item">
+      <div class="tip-num" style="color:${cl};border-color:${cl};background:${cl}18;">${i+1}</div>
+      <span class="tip-tx">${t}</span>
+    </div>`).join('')}
+    <div class="price-card">
+      <div class="price-lbl">Preço</div>
+      <div class="price-tx">Consultar tabela oficial Porsche Brasil — sujeito a opcionais e câmbio</div>
+    </div>`;
+  }
+  document.getElementById('tab-body').innerHTML = h;
+  document.getElementById('scroll').scrollTop = 0;
+}
+
+function sC(id) { CC = CARS.find(x=>x.id===id); CT='ov'; render(); }
+function sT(id) { CT = id; rNav(); rContent(); }
+function render() { rChips(); rHeader(); rNav(); rContent(); }
+
+window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change', render);
+render();
+</script>
+</body>
+</html>
